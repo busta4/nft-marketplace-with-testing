@@ -40,4 +40,10 @@ contract NFTMarketplace is Ownable(msg.sender) {
     // Buy NFTs
 
     // Cancel List
+    function cancelList(address _nftAddress, uint256 _tokenId) external {
+        Listing memory _listing = listing[_nftAddress][_tokenId];
+        require(_listing.seller == msg.sender, "You are not the listing owner");
+
+        delete listing[_nftAddress][_tokenId];
+    }
 }
