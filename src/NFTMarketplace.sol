@@ -14,6 +14,18 @@ contract NFTMarketplace is Ownable(msg.sender) {
 
     mapping(address nftAddress => mapping(uint256 tokenId => Listing)) listing;
 
+    event NFTListed(
+        address indexed seller,
+        address indexed nftAddress,
+        uint256 indexed tokenId,
+        uint256 price
+    );
+    event NFTCancelled(
+        address indexed seller,
+        address indexed nftAddress,
+        uint256 indexed tokenId
+    );
+
     constructor() {}
 
     // List NFTs
@@ -35,6 +47,8 @@ contract NFTMarketplace is Ownable(msg.sender) {
         });
 
         listing[_nftAddress][_tokenId] = _listing;
+
+        emit NFTListed(msg.sender, _nftAddress, _tokenId, _price);
     }
 
     // Buy NFTs
@@ -45,5 +59,7 @@ contract NFTMarketplace is Ownable(msg.sender) {
         require(_listing.seller == msg.sender, "You are not the listing owner");
 
         delete listing[_nftAddress][_tokenId];
+
+        emit NFTCancelled(msg.sender, _nftAddress, _tokenId);
     }
 }
