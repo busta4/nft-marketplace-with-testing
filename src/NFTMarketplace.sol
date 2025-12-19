@@ -14,7 +14,8 @@ contract NFTMarketplace is ReentrancyGuard {
         uint256 price;
     }
 
-    mapping(address nftAddress => mapping(uint256 tokenId => Listing)) listing;
+    mapping(address nftAddress => mapping(uint256 tokenId => Listing))
+        public listing;
 
     event NFTListed(
         address indexed seller,
